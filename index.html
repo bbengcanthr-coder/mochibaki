@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>มาจิโมจิ · ร้านโมจินำโชค</title>
+  <meta name="description" content="แต่งหน้าโมจิและดังโงะในร้านขนมญี่ปุ่นสุดน่ารัก แล้วแกะกระดาษโอมิคุจิดูดวงปี 2026 ที่ผ่านมาของคุณ">
+  <meta name="theme-color" content="#1d1840">
+  <meta property="og:title" content="มาจิโมจิ · ร้านโมจินำโชค">
+  <meta property="og:description" content="แต่งโมจิของคุณเอง แล้วเปิดดวงโอมิคุจิปี 2026 ที่ซ่อนอยู่ข้างใน">
+  <meta property="og:image" content="assets/logo.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/fonts/MN-Burger-Bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/YuseiMagic-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "./js/vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="stage" aria-label="ร้านมาจิโมจิ 3 มิติ"></canvas>
+
+    <!-- loading -->
+    <section id="loading" class="screen show" aria-live="polite">
+      <div class="loader">
+        <div class="loader-mochi"></div>
+        <div class="loader-shadow"></div>
+        <p class="loader-text">กำลังเปิดร้าน</p>
+        <div class="bar"><i id="loadbar"></i></div>
+      </div>
+    </section>
+
+    <!-- HUD -->
+    <header id="hud" class="hud">
+      <button id="btnLogo" class="hud-logo" aria-label="กลับหน้าร้าน"><img src="assets/logo.png" alt="มาจิโมจิ"></button>
+      <div class="hud-actions">
+        <button id="btnMusic" class="icon-btn" aria-label="เปิด/ปิดเพลง"></button>
+        <button id="btnHome" class="icon-btn" aria-label="กลับหน้าร้าน"></button>
+      </div>
+    </header>
+
+    <!-- title -->
+    <section id="title" class="screen">
+      <div class="title-card pop">
+        <h1 class="title-logo"><img src="assets/logo.png" alt="มาจิโมจิ"></h1>
+        <p class="sub">แต่งขนม แล้วเปิดดวงปี 2026</p>
+        <button id="btnStart" class="btn btn-primary btn-big"><span>เข้าร้าน</span></button>
+      </div>
+    </section>
+
+    <!-- profile -->
+    <section id="profile" class="screen modal">
+      <form class="card profile-card pop" id="profileForm" novalidate autocomplete="off">
+        <div class="card-head">
+          <span class="pill jp">お客様カード</span>
+          <h2>ชื่อกับวันเกิด</h2>
+        </div>
+        <label class="field">
+          <span>ชื่อ</span>
+          <input id="inName" maxlength="18" placeholder="เช่น มะลิ" enterkeyhint="next">
+        </label>
+        <div class="field-row">
+          <label class="field"><span>วัน</span><select id="inDay"></select></label>
+          <label class="field grow"><span>เดือน</span><select id="inMonth"></select></label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="btn btn-primary" type="submit"><span>ไปต่อ</span></button>
+      </form>
+    </section>
+
+    <!-- builder panel -->
+    <aside id="panel" class="panel" aria-label="ตกแต่งขนม">
+      <div class="grip" aria-hidden="true"></div>
+      <nav class="steps" id="steps"></nav>
+      <div class="panel-body" id="panelBody"></div>
+      <footer class="panel-foot">
+        <button id="btnBack" class="btn btn-ghost"></button>
+        <button id="btnNext" class="btn btn-primary"></button>
+      </footer>
+    </aside>
+
+    <div id="coach" class="coach"></div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="revealText" class="reveal-text"></div>
+
+    <!-- fortune -->
+    <section id="fortune" class="screen modal fortune-screen">
+      <div class="fortune-wrap">
+        <article class="omikuji" id="omikuji"></article>
+        <div class="fortune-actions">
+          <button id="btnSave" class="btn btn-primary"></button>
+          <button id="btnAgain" class="btn btn-soft"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- share preview -->
+    <section id="share" class="screen modal">
+      <div class="share-box pop">
+        <button class="icon-btn share-close" id="btnShareClose" aria-label="ปิด"></button>
+        <img id="shareImg" alt="การ์ดดวงของคุณ">
+        <p class="share-tip">กดค้างที่รูปเพื่อบันทึก</p>
+        <div class="share-actions">
+          <a id="btnDownload" class="btn btn-primary" download="machimochi-omikuji-2026.png"></a>
+          <button id="btnShare" class="btn btn-soft" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <noscript><p class="noscript">เกมนี้ต้องเปิด JavaScript นะ</p></noscript>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
