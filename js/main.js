@@ -3,7 +3,7 @@ import { Shop } from './scene.js';
 import { Treat, MOCHI_FLAVORS, DANGO_FLAVORS, TOPPINGS } from './treats.js';
 import { Sound } from './audio.js';
 import { makeFortune, MONTHS_TH } from './fortune.js';
-import { renderShareCard } from './card.js';
+import { renderShareCard } from './card.js?v=20261220a';
 import { mochiSVG, dangoSVG, TOPPING_SVG, UI } from './icons.js';
 
 // ─────────────────────────────────────────────────────────────
