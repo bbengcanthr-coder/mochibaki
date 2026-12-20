@@ -312,12 +312,22 @@ async function doReveal() {
   setTimeout(() => sound.stamp(), 1520);
 }
 
-function renderFortune(f) {
+// ข้อมูลขนมที่เลือก (รส, ชื่อขนม, ไอคอน SVG) ใช้ทั้งในใบดวงบนจอและภาพที่บันทึก
+function treatInfo(size = 62) {
   const fl = flavorList().find((x) => x.id === state.cfg.flavor) || flavorList()[0];
   const icon = state.cfg.type === 'mochi'
-    ? mochiSVG(fl.color, { size: 62 })
-    : dangoSVG(fl.balls, { size: 62, glaze: fl.glaze, cap: fl.cap });
+    ? mochiSVG(fl.color, { size })
+    : dangoSVG(fl.balls, { size, glaze: fl.glaze, cap: fl.cap });
   const treatName = state.cfg.type === 'mochi' ? 'โมจิ' : 'ดังโงะ';
+  return { fl, icon, treatName };
+}
+function svgToImage(svg) {
+  const src = svg.includes('xmlns=') ? svg : svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  return loadImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(src)}`);
+}
+
+function renderFortune(f) {
+  const { fl, icon, treatName } = treatInfo(62);
   $('#omikuji').innerHTML = `
     <div class="omi-frame">
       <div class="omi-top"><span>第${f.number}番</span><span class="t">御神籤</span><span>二〇二六</span></div>
@@ -372,8 +382,20 @@ function goHome() {
 let shareBlob = null, shareURL = null;
 async function saveCard() {
   sound.tap();
-  const logo = await loadImage('assets/logo.png');
-  const cnv = renderShareCard({ fortune: state.fortune, snapshot: state.snapshot, logo });
+  // รอให้ฟอนต์พร้อมก่อนวาด ไม่งั้นตัวหนังสือบนภาพอาจเป็นฟอนต์สำรอง
+  try {
+    await Promise.all([
+      document.fonts.load('20px "MN Burger"', 'กขค'),
+      document.fonts.load('20px "Yusei Magic"', '大吉福御神籤'),
+    ]);
+    await document.fonts.ready;
+  } catch { /* ฟอนต์โหลดไม่ได้ก็วาดต่อด้วยฟอนต์สำรอง */ }
+  const info = treatInfo(124);
+  const [logo, icon] = await Promise.all([loadImage('assets/logo.png'), svgToImage(info.icon)]);
+  const cnv = renderShareCard({
+    fortune: state.fortune, logo, icon,
+    treatName: info.treatName, flavorName: info.fl.th,
+  });
   const blob = await new Promise((res) => cnv.toBlob(res, 'image/png'));
   shareBlob = blob;
   if (shareURL) URL.revokeObjectURL(shareURL);
